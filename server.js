@@ -7,9 +7,8 @@ const crypto = require('crypto');
 const io = new Server(http, {
     cors: { 
             origin: [
-                "http://127.0.0.1:5500", // local tests
-                "http://localhost:5500",
-                "https://livetelemetryviewer.onrender.com"
+                "http://localhost:5500", "http://127.0.0.1:5500", // local tests
+                "http://150.230.230.27:8080"
             ], 
             methods: ["GET", "POST"] 
         }
@@ -53,7 +52,7 @@ app.get('/', (req, res) => {
 app.post('/telemetry', (req, res) => {
     console.log("🔴 Data received from Python:", req.body ? "Yes (OK)" : "Empty");
 
-    io.emit('telemetry_update', req.body);
+    //io.emit('telemetry_update', req.body);
     res.sendStatus(200);
 });
 
